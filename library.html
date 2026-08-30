@@ -6,6 +6,8 @@
     <title>Библиотека Заданий - Gravity Falls</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-integration.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Russo+One&display=swap');
         body {
@@ -29,8 +31,9 @@
         <nav class="flex-1 overflow-y-auto p-4 space-y-2" id="category-list">
             <!-- Категории генерируются JS -->
         </nav>
-        <div class="p-4 border-t border-gray-700">
+        <div class="p-4 border-t border-gray-700 space-y-2">
             <button onclick="openTaskModal()" class="w-full bg-green-600 hover:bg-green-500 text-white py-2 rounded shadow font-bold"><i class="fa-solid fa-plus"></i> Создать задание</button>
+            <button onclick="openSupabaseSettingsModal()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white py-2 rounded shadow font-bold text-sm flex items-center justify-center gap-2"><i class="fa-solid fa-bolt"></i> Настройки Supabase</button>
         </div>
     </aside>
 
@@ -271,6 +274,9 @@
             else tasks.push(t);
 
             localStorage.setItem('gf_tasks', JSON.stringify(tasks));
+            if (typeof cloudSyncTasks === 'function') {
+                cloudSyncTasks(tasks);
+            }
             closeTaskModal();
             init();
         }
